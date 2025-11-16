@@ -1,0 +1,410 @@
+/* --- Stile Generale e Reset --- */
+:root {
+    --primary-color: #bb86fc; /* Viola/Magenta per l'accento e i link */
+    --secondary-color: #1f1a24; /* Sfondo scuro delle sezioni (tipo card) */
+    --background-color: #121212; /* Sfondo principale scuro (molto dark) */
+    --text-color: #e0e0e0; /* Testo chiaro */
+    --heading-color: #87ceeb; /* Azzurro tenue per i titoli */
+    --border-accent-1: #bb86fc; /* Viola/Magenta */
+    --border-accent-2: #03dac6; /* Verde Acqua/Ciano */
+    --shadow-dark: 0 4px 10px rgba(0, 0, 0, 0.6);
+    --shadow-light: 0 2px 4px rgba(187, 134, 252, 0.2);
+    --sidebar-width: 280px;
+    --cart-width: 300px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding: 0; /* Rimuovi padding dal body, gestito dal container */
+    font-size: 16px;
+    overflow-x: hidden; /* Evita scroll orizzontale non voluto */
+}
+
+/* --- Container Principale per l'Effetto Spostamento/Ridimensionamento --- */
+.container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.main-content {
+    padding: 20px;
+    transition: transform 0.5s ease-in-out, filter 0.5s ease-in-out, max-width 0.5s ease-in-out;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Stato quando la Sidebar è aperta (Menu a tendina SINISTRO) */
+.container.sidebar-open .main-content {
+    transform: translateX(var(--sidebar-width)); /* Sposta a destra */
+    max-width: calc(100% - var(--sidebar-width)); /* Rimpicciolisce */
+    filter: brightness(0.7); /* Rende la pagina più scura/meno leggibile */
+    pointer-events: none; /* Disabilita interazione con il contenuto */
+}
+
+/* Stato quando la Cart è aperta (Carrello DESTRA) */
+.container.cart-open .main-content {
+    transform: translateX(calc(-1 * var(--cart-width))); /* Sposta a sinistra */
+    max-width: calc(100% - var(--cart-width)); /* Rimpicciolisce */
+    filter: brightness(0.7);
+    pointer-events: none;
+}
+
+
+/* --- Sidebar (Menu a Tendina Sinistra) --- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100%;
+    background-color: #1c1c1c; /* Sfondo scuro per il menu */
+    color: var(--text-color);
+    z-index: 1000;
+    transform: translateX(-100%); /* Nascosto di default */
+    transition: transform 0.5s ease-in-out;
+    box-shadow: 5px 0 15px rgba(0, 0, 0, 0.5);
+    border-right: 3px solid var(--border-accent-1);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    padding: 20px;
+    background-color: var(--primary-color);
+    color: var(--background-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.sidebar-header .close-sidebar {
+    cursor: pointer;
+    font-size: 1.5em;
+    transition: color 0.2s;
+}
+
+.sidebar-header .close-sidebar:hover {
+    color: #ff0000;
+}
+
+.sidebar-nav {
+    flex-grow: 1;
+    padding: 10px 0;
+}
+
+.sidebar-link {
+    display: block;
+    padding: 15px 20px;
+    color: var(--text-color);
+    text-decoration: none;
+    border-left: 5px solid transparent;
+    transition: background-color 0.3s, border-left-color 0.3s;
+    font-weight: 500;
+}
+
+.sidebar-link i {
+    margin-right: 10px;
+    color: var(--border-accent-2);
+}
+
+.sidebar-link:hover, .sidebar-link.active {
+    background-color: #2c2c2c;
+    border-left-color: var(--primary-color);
+    color: #ffffff;
+}
+
+/* Stato aperto */
+.sidebar.open {
+    transform: translateX(0);
+}
+
+/* --- Icona Menu Toggle (Hamburger) --- */
+.menu-toggle {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    font-size: 1.5em;
+    color: var(--primary-color);
+    cursor: pointer;
+    z-index: 1001; /* Sopra la sidebar chiusa e il contenuto principale */
+    padding: 10px;
+    background-color: rgba(31, 26, 36, 0.8);
+    border-radius: 4px;
+    border: 1px solid var(--border-accent-2);
+    transition: color 0.3s;
+}
+
+.menu-toggle:hover {
+    color: var(--border-accent-2);
+}
+
+/* --- Icona Carrello (Destra) --- */
+.cart-toggle {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    font-size: 1.5em;
+    color: var(--border-accent-2);
+    cursor: pointer;
+    z-index: 999; 
+    padding: 10px;
+    background-color: rgba(31, 26, 36, 0.8);
+    border-radius: 4px;
+    border: 1px solid var(--primary-color);
+    transition: color 0.3s;
+}
+
+.cart-toggle:hover {
+    color: var(--primary-color);
+}
+
+.cart-count {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    background-color: #ff0000;
+    color: white;
+    font-size: 0.7em;
+    padding: 2px 6px;
+    border-radius: 50%;
+    line-height: 1;
+}
+
+/* --- Sidebar Carrello (Destra) --- */
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: var(--cart-width);
+    height: 100%;
+    background-color: #1c1c1c;
+    color: var(--text-color);
+    z-index: 1000;
+    transform: translateX(100%); /* Nascosto di default */
+    transition: transform 0.5s ease-in-out;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+    border-left: 3px solid var(--border-accent-2);
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 80px; /* Spazio per il footer del carrello */
+}
+
+.cart-sidebar.open {
+    transform: translateX(0);
+}
+
+.cart-header {
+    padding: 20px;
+    background-color: var(--border-accent-2);
+    color: var(--background-color);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.cart-header .close-cart {
+    cursor: pointer;
+    font-size: 1.5em;
+    margin-left: auto;
+    color: var(--primary-color);
+    transition: color 0.2s;
+}
+
+.cart-header .close-cart:hover {
+    color: #ff0000;
+}
+
+.cart-items {
+    padding: 20px;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.cart-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 15px 20px;
+    background-color: #2c2c2c;
+    border-top: 1px solid #333333;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.cart-total {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.checkout-button {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+    background-color: var(--primary-color);
+    color: var(--background-color);
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.checkout-button:hover:not(.disabled) {
+    background-color: #9c68e0;
+}
+
+.checkout-button.disabled {
+    background-color: #555555;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* --- Stili Contenuto Esistente (Mantenuti/Leggermente modificati per compatibilità) --- */
+
+header {
+    /* Aumenta il padding superiore per non coprire l'icona del menu */
+    padding: 40px 40px 25px 80px; 
+    position: relative; 
+    /* ... il resto degli stili header ... */
+    background-color: var(--secondary-color);
+    border-radius: 8px;
+    box-shadow: var(--shadow-dark);
+    margin-bottom: 30px;
+    text-align: center;
+    border: 1px solid rgba(135, 206, 235, 0.3);
+}
+
+header h1 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    font-size: 2.5em;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* ... (Il resto del CSS per le sezioni, titoli, liste, tabelle, ecc. rimane come prima) ... */
+
+/* --- Stili Sezioni (Ripetuti per chiarezza) --- */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section {
+    background-color: var(--secondary-color);
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 4px; 
+    box-shadow: var(--shadow-dark);
+    border-left: 5px solid var(--border-accent-1);
+    border-right: 1px solid var(--border-accent-2);
+    transform: skewX(-1deg); 
+    padding-left: 40px;
+}
+
+section:nth-child(even) {
+    transform: skewX(1deg); 
+    border-left: 1px solid var(--border-accent-2);
+    border-right: 5px solid var(--border-accent-1);
+    padding-right: 40px;
+    padding-left: 30px;
+}
+
+section h2 {
+    color: var(--heading-color);
+    border-bottom: 2px solid var(--border-accent-2); 
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+    font-size: 1.8em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transform: skewX(1deg);
+    display: inline-block;
+}
+
+section:nth-child(even) h2 {
+    transform: skewX(-1deg);
+}
+
+section > * {
+    transform: none !important;
+}
+
+/* ... (Il resto del tuo CSS originale continua qui) ... */
+
+/* --- Responsiveness --- */
+@media (max-width: 768px) {
+    :root {
+        --sidebar-width: 200px; /* Sidebar più stretta su mobile */
+        --cart-width: 250px;
+    }
+
+    /* Rimuovi l'effetto di ridimensionamento completo, usa solo la traslazione per una migliore compatibilità mobile */
+    .container.sidebar-open .main-content {
+        transform: translateX(var(--sidebar-width)); 
+        max-width: 100%; /* Lascia la larghezza a 100% */
+    }
+    
+    .container.cart-open .main-content {
+        transform: translateX(calc(-1 * var(--cart-width))); 
+        max-width: 100%; 
+    }
+
+    .menu-toggle {
+        top: 15px;
+        left: 15px;
+        font-size: 1.2em;
+    }
+    
+    .cart-toggle {
+        top: 15px;
+        right: 15px;
+        font-size: 1.2em;
+    }
+    
+    header {
+        padding: 40px 10px 15px 60px; /* Spazio per l'icona hamburger */
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .nav-link {
+        width: 100%;
+        text-align: center;
+    }
+
+    section {
+        padding: 20px;
+        transform: none; 
+        border-left: 3px solid var(--border-accent-1);
+        border-right: none;
+        padding-left: 20px;
+    }
+
+    section:nth-child(even) {
+        transform: none;
+        border-right: 3px solid var(--border-accent-1);
+        border-left: none;
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+}

@@ -1,0 +1,850 @@
+CSS:/* ================================================================= */
+/* 1. VARIABILI E RESET */
+/* ================================================================= */
+
+:root {
+    --primary-color: #0077ff; /* Blu */
+    --secondary-color: #1a1a1a; /* Grigio scuro per sfondi secondari */
+    --background-color: #111111; /* Sfondo principale */
+    --content-bg-color: #181818; /* Sfondo del contenuto */
+    --text-color: #f0f0f0; /* Testo chiaro */
+    --heading-color: #ffffff; /* Testo dei titoli */
+    --border-accent: #333333; /* Linee e bordi */
+    --shadow-light: rgba(0, 0, 0, 0.4);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* AGGIUNTO: Per lo scroll fluido */
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* ================================================================= */
+/* 2. HEADER E NAVIGAZIONE */
+/* ================================================================= */
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: var(--secondary-color);
+    border-bottom: 3px solid var(--primary-color);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 10px var(--shadow-light);
+}
+
+.logo-text {
+    font-size: 1.8em;
+    font-weight: 900;
+    color: var(--heading-color);
+    letter-spacing: 2px;
+}
+
+.top-nav {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 600;
+    padding: 5px 0;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    color: var(--primary-color);
+}
+
+.nav-item::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--primary-color);
+    transition: width 0.3s;
+}
+
+.nav-item:hover::after,
+.nav-item.active::after {
+    width: 100%;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-gioca {
+    background-color: var(--primary-color);
+    color: var(--heading-color);
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-gioca:hover {
+    background-color: #005fcc;
+}
+
+.user-icon i {
+    font-size: 1.5em;
+    color: var(--text-color);
+    transition: color 0.3s;
+}
+
+.user-icon i:hover {
+    color: var(--primary-color);
+}
+
+/* ================================================================= */
+/* 3. SEZIONE HERO (Main) */
+/* ================================================================= */
+
+.hero-section {
+    background-image: url('image_65df67.png-a0a9434e-659d-4f3a-bbab-51e82c3661df');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-top: 80px; /* Spazio per l'header fisso */
+}
+
+.hero-content {
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 30px 50px;
+    border-radius: 10px;
+}
+
+.main-title {
+    font-size: 6em;
+    font-weight: 900;
+    color: var(--heading-color);
+    text-shadow: 0 0 10px var(--primary-color);
+}
+
+/* ================================================================= */
+/* 4. SEZIONI GENERALI */
+/* ================================================================= */
+
+.content-below,
+.discord-cta,
+.our-story-section,
+.features-section,
+.faq-main-section,
+.footer-placeholder {
+    padding: 50px 5%;
+    background-color: var(--content-bg-color);
+    margin-top: 2px; 
+    border-top: 1px solid var(--border-accent);
+}
+
+.content-below h2,
+.discord-cta h2,
+.our-story-section h2,
+.features-section h2,
+.faq-main-section h2 {
+    color: var(--heading-color);
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+.news-box {
+    background-color: var(--secondary-color);
+    padding: 20px;
+    border-left: 5px solid var(--primary-color);
+    margin-top: 30px;
+    border-radius: 5px;
+}
+
+.news-box h3 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+/* ================================================================= */
+/* 5. SEZIONE DISCORD CTA */
+/* ================================================================= */
+
+.discord-cta {
+    text-align: center;
+    background-color: var(--secondary-color);
+    padding: 60px 5%;
+}
+
+.cta-title {
+    font-size: 3em;
+    color: var(--primary-color);
+    font-weight: 900;
+}
+
+.cta-subtitle {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+.btn-discord {
+    background-color: #7289da; /* Colore Discord */
+    color: white;
+    text-decoration: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 1.1em;
+    transition: background-color 0.3s;
+    display: inline-block;
+}
+
+.btn-discord:hover {
+    background-color: #5b6fb3;
+}
+
+/* ================================================================= */
+/* 6. SEZIONE OUR STORY */
+/* ================================================================= */
+
+.our-story-section {
+    background-color: var(--content-bg-color);
+    background-size: cover;
+    background-position: center;
+}
+
+.story-content-wrapper {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.story-text-container {
+    max-width: 800px;
+}
+
+.section-tag {
+    color: var(--primary-color);
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.story-title {
+    font-size: 3em;
+    margin-bottom: 20px;
+}
+
+.story-description {
+    font-size: 1.1em;
+    margin-bottom: 40px;
+    opacity: 0.9;
+}
+
+.story-stats {
+    display: flex;
+    gap: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-accent);
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 2em;
+    font-weight: 900;
+    color: var(--primary-color);
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.8em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-top: 5px;
+}
+
+/* ================================================================= */
+/* 7. SEZIONE FEATURES */
+/* ================================================================= */
+
+.features-section {
+    background-color: var(--secondary-color);
+    text-align: center;
+}
+
+.features-main-title {
+    margin-bottom: 40px;
+}
+
+.features-main-title .highlight {
+    color: var(--primary-color);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    text-align: center;
+}
+
+.feature-item {
+    background-color: var(--content-bg-color);
+    padding: 30px 20px;
+    border-radius: 10px;
+    border-bottom: 3px solid var(--primary-color);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 119, 255, 0.2);
+}
+
+.feature-icon {
+    font-size: 3em;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.feature-title {
+    color: var(--heading-color);
+    font-size: 1.3em;
+    margin-bottom: 10px;
+}
+
+.feature-description {
+    opacity: 0.8;
+}
+
+/* ================================================================= */
+/* 8. SEZIONE FAQ (Domande Frequenti) */
+/* ================================================================= */
+
+.faq-main-section {
+    background-color: var(--content-bg-color);
+}
+
+.faq-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.faq-header {
+    text-align: center;
+}
+
+.section-tag-faq {
+    color: var(--primary-color);
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.faq-title {
+    font-size: 3em;
+}
+
+.faq-subtitle {
+    font-size: 1.1em;
+    margin-bottom: 20px;
+    opacity: 0.8;
+}
+
+.faq-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.tab-button {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 1em;
+    font-weight: 600;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s;
+}
+
+.tab-button:hover,
+.tab-button.active {
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--primary-color);
+}
+
+.faq-content-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.faq-accordion-container {
+    flex-basis: 60%;
+    min-width: 400px;
+}
+
+.faq-contact-form {
+    flex-basis: 40%;
+    background-color: var(--secondary-color);
+    padding: 30px;
+    border-radius: 10px;
+    height: fit-content;
+}
+
+.form-title {
+    color: var(--primary-color);
+    font-size: 1.5em;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.contact-form-inner input,
+.contact-form-inner textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border-accent);
+    background-color: var(--content-bg-color);
+    color: var(--text-color);
+    border-radius: 5px;
+    resize: vertical;
+}
+
+.btn-submit {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: #005fcc;
+}
+
+/* Stili Accordion */
+.accordion-item {
+    background-color: var(--secondary-color);
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border-accent);
+    overflow: hidden;
+}
+
+.accordion-header {
+    background-color: var(--secondary-color);
+    color: var(--heading-color);
+    cursor: pointer;
+    padding: 18px 20px;
+    width: 100%;
+    border: none;
+    text-align: left;
+    outline: none;
+    font-size: 1.1em;
+    transition: background-color 0.3s;
+    position: relative;
+    font-weight: 600;
+}
+
+.accordion-header::after {
+    content: '\2b'; /* Simbolo + */
+    font-size: 1.5em;
+    color: var(--primary-color);
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%) rotate(0deg);
+    transition: transform 0.3s;
+}
+
+.accordion-item.active .accordion-header::after {
+    content: '\2212'; /* Simbolo - */
+    transform: translateY(-50%) rotate(0deg);
+}
+
+.accordion-body {
+    background-color: var(--content-bg-color);
+    padding: 0 20px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    border-top: 1px solid var(--border-accent);
+}
+
+.accordion-body p {
+    padding: 15px 0;
+    margin: 0;
+    opacity: 0.8;
+}
+
+/* ================================================================= */
+/* 9. FOOTER E PLACEHOLDER */
+/* ================================================================= */
+
+.footer-placeholder {
+    background-color: var(--background-color);
+    text-align: center;
+    padding: 30px 5%;
+}
+
+/* ================================================================= */
+/* 10. MEDIA QUERIES (Responsività Base) */
+/* ================================================================= */
+
+@media (max-width: 900px) {
+    .top-header {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding-top: 10px;
+    }
+
+    .top-nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-around;
+        margin-top: 10px;
+    }
+
+    .logo-text {
+        order: 1;
+    }
+
+    .header-actions {
+        order: 2;
+    }
+
+    .hero-section {
+        height: 80vh;
+    }
+
+    .main-title {
+        font-size: 4em;
+    }
+
+    .faq-content-wrapper {
+        flex-direction: column;
+    }
+
+    .faq-accordion-container,
+    .faq-contact-form {
+        flex-basis: 100%;
+        min-width: unset;
+    }
+}
+
+/* ================================================================= */
+/* 11. AGGIUNTE MINIME PER PAGINA REGOLAMENTO (Nuove Regole) */
+/* ================================================================= */
+
+.regolamento-page {
+    display: flex;
+    min-height: 100vh;
+    padding-top: 80px; 
+    background-color: var(--content-bg-color);
+}
+
+.sidebar {
+    width: 280px;
+    background-color: var(--secondary-color);
+    padding: 30px 0;
+    position: fixed;
+    height: 100%;
+    overflow-y: auto;
+    border-right: 1px solid var(--border-accent);
+}
+
+.sidebar-title {
+    color: var(--heading-color);
+    font-size: 1.5em;
+    font-weight: 700;
+    padding: 0 20px 15px 20px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border-accent);
+}
+
+.sidebar-nav a {
+    display: block;
+    color: var(--text-color);
+    text-decoration: none;
+    padding: 12px 20px;
+    font-size: 0.95em;
+    border-left: 3px solid transparent;
+    transition: background-color 0.2s, border-left-color 0.2s, color 0.2s;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    background-color: rgba(0, 119, 255, 0.1);
+    border-left-color: var(--primary-color);
+    color: var(--heading-color);
+}
+
+.regolamento-content {
+    flex-grow: 1;
+    margin-left: 280px; 
+    padding: 50px 80px;
+}
+
+.regolamento-section {
+    padding-bottom: 60px;
+    margin-bottom: 60px;
+    border-bottom: 1px solid var(--border-accent);
+}
+
+.regolamento-content h2 {
+    color: var(--primary-color);
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.regolamento-content h3 {
+    color: var(--heading-color);
+    font-size: 1.5em;
+    margin: 30px 0 15px 0;
+    border-left: 4px solid var(--primary-color);
+    padding-left: 10px;
+}
+
+.regolamento-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background-color: var(--content-bg-color);
+    color: var(--text-color);
+    font-size: 0.95em;
+}
+
+.regolamento-content th,
+.regolamento-content td {
+    border: 1px solid var(--border-accent);
+    padding: 12px 15px;
+    text-align: left;
+}
+
+.regolamento-content th {
+    background-color: var(--primary-color);
+    color: var(--background-color);
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.regolamento-content tr:nth-child(even) {
+    background-color: var(--secondary-color);
+}
+
+/* Responsive per Regolamento (Mobile) */
+@media (max-width: 1000px) {
+    .regolamento-page {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-accent);
+    }
+    
+    .sidebar-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        padding: 10px 20px;
+        justify-content: center;
+    }
+
+    .sidebar-nav a {
+        padding: 8px 15px;
+        border-left: none;
+        border-radius: 5px;
+        border: 1px solid var(--border-accent);
+    }
+    
+    .sidebar-nav a:hover,
+    .sidebar-nav a.active {
+        border-left-color: transparent;
+        border-color: var(--primary-color);
+    }
+
+    .sidebar-title {
+        display: none; 
+    }
+
+    .regolamento-content {
+        margin-left: 0;
+        padding: 40px 20px;
+    }
+}
+
+/* ================================================================= */
+/* 12. AGGIUNTE MINIME PER PAGINA STORE (Nuove Regole) */
+/* ================================================================= */
+
+.store-page {
+    padding: 50px 5%;
+    padding-top: 130px; /* Spazio per l'header fisso */
+    background-color: var(--content-bg-color);
+    min-height: 100vh;
+}
+
+.store-hero {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.store-title {
+    font-size: 3.5em;
+    color: var(--primary-color);
+    font-weight: 900;
+}
+
+.store-subtitle {
+    font-size: 1.2em;
+    opacity: 0.8;
+    margin-top: 10px;
+}
+
+.section-heading {
+    text-align: center;
+    font-size: 2.2em;
+    color: var(--heading-color);
+    margin-bottom: 40px;
+    border-bottom: 3px solid var(--primary-color);
+    display: inline-block;
+    padding-bottom: 10px;
+    width: auto;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.product-item {
+    background-color: var(--secondary-color);
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0, 119, 255, 0.3);
+}
+
+.product-image-container {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    position: relative;
+    border-bottom: 3px solid var(--primary-color);
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.product-name {
+    font-size: 1.5em;
+    color: var(--heading-color);
+    margin: 20px 10px 10px;
+}
+
+.product-description {
+    padding: 0 20px;
+    font-size: 0.95em;
+    opacity: 0.7;
+    min-height: 40px;
+}
+
+.product-price {
+    font-size: 2em;
+    color: #ffcc00; /* Giallo/Oro per il prezzo */
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.btn-buy {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    text-decoration: none;
+    padding: 10px 30px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.3s;
+}
+
+.btn-buy:hover {
+    background-color: #005fcc;
+}
+
+/* Responsività per Store (Mobile) */
+@media (max-width: 600px) {
+    .store-page {
+        padding: 20px 5%;
+        padding-top: 160px; /* Più spazio in mobile */
+    }
+
+    .store-title {
+        font-size: 2.5em;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+}
